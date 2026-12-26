@@ -1,0 +1,284 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: none;
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #4f46e5;
+    outline-offset: 2px;
+  }
+}
+
+.dark body {
+  background-color: #12151c;
+  color: #f1f5f9;
+}
+
+.paper body {
+  background-color: #f6efe2;
+  color: #2c241b;
+}
+
+/* Warm Paper harmonization for panels, full-screen surfaces, and modals */
+.paper .bg-\[\#F7F8FA\] {
+  background-color: #f6efe2;
+}
+
+.paper .bg-\[\#F7F8FA\]\/80 {
+  background-color: rgba(246, 239, 226, 0.84);
+}
+
+.paper .bg-white {
+  background-color: #fdf9f1;
+}
+
+.paper .bg-white\/90,
+.paper .bg-white\/95 {
+  background-color: rgba(253, 249, 241, 0.94);
+}
+
+.paper .bg-white\/60,
+.paper .bg-white\/80 {
+  background-color: rgba(253, 249, 241, 0.78);
+}
+
+.paper .border-slate-200,
+.paper .border-slate-200\/80,
+.paper .border-slate-200\/70,
+.paper .border-slate-200\/60 {
+  border-color: rgba(214, 198, 173, 0.85);
+}
+
+.paper .border-slate-100 {
+  border-color: rgba(226, 212, 190, 0.85);
+}
+
+.paper .bg-slate-100,
+.paper .bg-slate-100\/80 {
+  background-color: rgba(235, 224, 204, 0.72);
+}
+
+.paper .bg-slate-50,
+.paper .bg-slate-50\/80,
+.paper .bg-slate-50\/70 {
+  background-color: rgba(247, 240, 226, 0.85);
+}
+
+.paper .text-slate-900,
+.paper .text-slate-800 {
+  color: #2c241b;
+}
+
+.paper .text-slate-700,
+.paper .text-slate-600 {
+  color: #544637;
+}
+
+.paper .text-slate-500 {
+  color: #705f4d;
+}
+
+.paper .bg-slate-900\/90 {
+  background-color: rgba(44, 36, 27, 0.92);
+}
+
+.paper button:focus-visible,
+.paper input:focus-visible,
+.paper select:focus-visible,
+.paper textarea:focus-visible {
+  outline-color: #4f46e5;
+}
+
+/* Smooth custom scrollbars for drawers and popovers */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.4);
+  border-radius: 9999px;
+}
+
+.paper .thin-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(155, 134, 104, 0.42);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle range input styling */
+input[type='range'].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.35);
+  outline: none;
+}
+
+input[type='range'].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #4f46e5;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+input[type='range'].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type='range'].studio-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #4f46e5;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+  cursor: pointer;
+}
+
+/* Studio micro-interactions */
+@keyframes toastSlide {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.animate-toast {
+  animation: toastSlide 200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes popoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-popover {
+  animation: popoverIn 170ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes sheetSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet {
+  animation: sheetSlideUp 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-backdrop {
+  animation: backdropFade 180ms ease-out forwards;
+}
+
+@keyframes slideSwap {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-slide {
+  animation: slideSwap 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes reactionFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.5);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, -26px) scale(1.18);
+  }
+  26% {
+    opacity: 1;
+    transform: translate(-50%, -58px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -240px) scale(0.92);
+  }
+}
+
+.animate-reaction {
+  animation: reactionFloat 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-toast,
+  .animate-popover,
+  .animate-sheet,
+  .animate-backdrop,
+  .animate-slide,
+  .animate-reaction {
+    animation-duration: 0.01ms !important;
+  }
+}
